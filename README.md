@@ -2,9 +2,11 @@
 
 Flutter order management app built for the **Digital Heroes Training Task**: list/detail architecture, mock API integration, Riverpod state management, and a real offline sync queue with conflict handling.
 
-**Live demo:** https://himanshucodes.github.io/digitask/
+**Live demo (GitHub Pages):** after you push this repo, enable Pages from the `docs/` folder — URL will be:
 
-> Built for [Digital Heroes Training Task](https://digitalheroesco.com)
+`https://<your-github-username>.github.io/digitask/`
+
+> Built for [Digital Heroes Training Task](https://digitalheroesco.com) — credit line is visible in the app footer on every screen.
 
 ---
 
@@ -63,6 +65,7 @@ lib/
   screens/       4 app screens
   widgets/       shared UI + Digital Heroes footer credit
   theme/
+docs/            Release web build for GitHub Pages
 test/
   sync_engine_test.dart   ← sync / conflict coverage
   widget_test.dart
@@ -104,13 +107,26 @@ flutter test
 
 ---
 
-## Build / installable artifact
-
-### Web (live link)
+## Publish (public repo + live URL)
 
 ```bash
-flutter build web --base-href /digitask/
-# deploy build/web to GitHub Pages (or any static host)
+# 1) Create a public GitHub repo named digitask, then:
+git remote add origin git@github.com:<your-username>/digitask.git
+git push -u origin main
+
+# 2) GitHub → Settings → Pages → Source: Deploy from branch
+#    Branch: main  /  Folder: /docs
+
+# Live URL:
+# https://<your-username>.github.io/digitask/
+```
+
+Rebuild the Pages artifact after code changes:
+
+```bash
+flutter build web --base-href /digitask/ --release
+rm -rf docs && cp -R build/web docs
+git add docs && git commit -m "Update web build" && git push
 ```
 
 ### Android APK
